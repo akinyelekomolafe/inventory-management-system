@@ -1,5 +1,6 @@
 import sqlite3
 from flask import Flask, render_template, request, redirect, url_for
+from database import create_tables
 
 from reports import (
     get_inventory_value,

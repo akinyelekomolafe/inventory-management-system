@@ -1,11 +1,13 @@
 
 import sqlite3
+import os
 from contextlib import closing
 
 DATABASE = "database/inventory.db"
 
 
 def connect_db():
+    os.makedirs(os.path.dirname(DATABASE), exist_ok=True)
     connection = sqlite3.connect(DATABASE)
     connection.execute("PRAGMA foreign_keys = ON")
     return connection
