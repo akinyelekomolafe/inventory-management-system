@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Record Sale | Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Inventory System</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/products">Products</a>
+            <a href="/suppliers">Suppliers</a>
+            <a href="/sales">Sales</a>
+            <a href="/reports">Reports</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Record New Sale</h1>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST">
+
+            <label>Select Product</label>
+            <select name="product_id" required>
+                <option value="" disabled selected>Choose a product</option>
+
+                {% for product in products %}
+                    <option value="{{ product[0] }}">
+                        {{ product[1] }} — {{ product[3] }} available
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Quantity Sold</label>
+            <input
+                type="number"
+                name="quantity_sold"
+                min="1"
+                step="1"
+                required
+            >
+
+            <button type="submit">Record Sale</button>
+
+        </form>
+    </main>
+
+</body>
+</html>
+

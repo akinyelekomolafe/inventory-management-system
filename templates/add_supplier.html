@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Supplier | Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Inventory System</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/products">Products</a>
+            <a href="/suppliers">Suppliers</a>
+            <a href="/sales">Sales</a>
+            <a href="/reports">Reports</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Add New Supplier</h1>
+        <p>Enter the supplier's contact information below.</p>
+
+        {% if error %}
+            <p style="color: red;">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" class="product-form">
+
+            <label>Supplier Name</label>
+            <input
+                type="text"
+                name="supplier_name"
+                required
+            >
+
+            <label>Contact Number</label>
+            <input
+                type="text"
+                name="contact"
+                placeholder="e.g. 08012345678"
+            >
+
+            <label>Email Address</label>
+            <input
+                type="email"
+                name="email"
+                placeholder="e.g. supplier@example.com"
+            >
+
+            <button type="submit">Add Supplier</button>
+
+        </form>
+
+        <p>
+            <a href="{{ url_for('suppliers_page') }}">← Back to Suppliers</a>
+        </p>
+    </main>
+
+</body>
+</html>

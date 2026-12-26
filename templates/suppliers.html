@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Suppliers | Inventory Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav>
+        <h2>Inventory System</h2>
+        <div>
+            <a href="/dashboard">Dashboard</a>
+            <a href="/products">Products</a>
+            <a href="/suppliers">Suppliers</a>
+            <a href="/sales">Sales</a>
+            <a href="/reports">Reports</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Suppliers</h1>
+
+        <p>Manage your business suppliers and their contact information.</p>
+
+        <div class="quick-actions">
+            <a href="{{ url_for('add_supplier_page') }}">+ Add Supplier</a>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Supplier ID</th>
+                    <th>Supplier Name</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for supplier in suppliers %}
+                <tr>
+                    <td>{{ supplier[0] }}</td>
+                    <td>{{ supplier[1] }}</td>
+                    <td>{{ supplier[2] or "Not provided" }}</td>
+                    <td>{{ supplier[3] or "Not provided" }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4">No suppliers found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </main>
+
+</body>
+</html>
+
+
